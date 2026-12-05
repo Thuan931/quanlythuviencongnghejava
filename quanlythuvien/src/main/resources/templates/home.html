@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>BookNest — Một cuốn hay, một chuyến đi xa</title>
+</head>
+<body>
+<main>
+    <section class="hero-section">
+        <div class="container hero-container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 hero-copy">
+                    <p class="eyebrow"><span class="eyebrow-line"></span> MỞ MỘT CUỐN SÁCH, MỞ MỘT THẾ GIỚI</p>
+                    <h1>Một cuốn hay,<br><em>một chuyến đi xa.</em></h1>
+                    <p class="hero-description">Tìm cuốn sách hợp với bạn. BookNest giao tận nhà, nhận lại tận nơi — hành trình đọc cứ thế bắt đầu.</p>
+                    <form class="hero-search" th:action="@{/tim-kiem}" method="get" role="search">
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                        <label class="visually-hidden" for="home-search">Tìm sách, tác giả hoặc chủ đề</label>
+                        <input id="home-search" type="search" name="kw" placeholder="Tìm sách, tác giả hoặc chủ đề">
+                        <button class="btn btn-forest" type="submit">Tìm sách</button>
+                    </form>
+                    <div class="hero-links">
+                        <a class="btn btn-terracotta btn-lg rounded-pill" th:href="@{/sach}">Khám phá sách <i class="bi bi-arrow-up-right ms-2" aria-hidden="true"></i></a>
+                        <a class="text-link" th:href="@{/ebook}">Đọc Ebook <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
+                    </div>
+                    <div class="hero-social-proof" th:if="${totalCustomers > 0}">
+                        <div class="proof-avatars" aria-hidden="true"><span>H</span><span>M</span><span>A</span></div>
+                        <p><strong th:text="${@fmt.number(totalCustomers) + '+'}">2.400+</strong> độc giả đã chọn BookNest</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 hero-visual-col">
+                    <div class="hero-art" aria-label="Những cuốn sách mới tại BookNest">
+                        <div class="art-orbit art-orbit-one"></div>
+                        <div class="art-orbit art-orbit-two"></div>
+                        <span class="art-spark art-spark-one"><i class="bi bi-stars" aria-hidden="true"></i></span>
+                        <span class="art-spark art-spark-two"><i class="bi bi-stars" aria-hidden="true"></i></span>
+                        <div class="art-note"><span class="art-note-kicker">GÓC ĐỌC HÔM NAY</span><strong>Chậm lại<br>và lật một trang.</strong></div>
+                        <div class="hero-books" th:if="${!#lists.isEmpty(latestBooks)}">
+                            <a th:each="book, stat : ${latestBooks}" th:if="${stat.index < 3}"
+                               th:class="${stat.index == 0 ? 'hero-book hero-book-main' : (stat.index == 1 ? 'hero-book hero-book-left' : 'hero-book hero-book-right')}"
+                               th:href="@{/sach/{id}(id=${book.id})}" th:attr="aria-label=${'Khám phá ' + book.tenSach}">
+                                <img th:src="${book.hinhAnh != null and !#strings.isEmpty(book.hinhAnh) ? book.hinhAnh : '/images/sach/000001.jpg'}" th:alt="${book.tenSach}">
+                            </a>
+                        </div>
+                        <div class="hero-books-empty" th:if="${#lists.isEmpty(latestBooks)}">
+                            <div class="empty-book-cover"><i class="bi bi-book-half" aria-hidden="true"></i><span>BookNest</span></div>
+                        </div>
+                        <div class="art-caption"><i class="bi bi-bookmark-heart" aria-hidden="true"></i><span>Sách mới, được chọn mỗi ngày</span></div>
+                        <div class="art-index"><span>01</span><i></i><span>03</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-bottom-note"><i class="bi bi-box-seam" aria-hidden="true"></i><span th:text="${policySummary}">Thuê linh hoạt · Giao tận nhà · Trả tận nơi</span></div>
+        </div>
+    </section>
+
+    <section class="promise-strip" aria-label="Dịch vụ BookNest">
+        <div class="container">
+            <div class="row g-0">
+                <div class="col-md-4 promise-item"><span class="promise-icon"><i class="bi bi-truck" aria-hidden="true"></i></span><div><strong>Giao sách tận nhà</strong><span>Chọn sách, BookNest mang đến</span></div></div>
+                <div class="col-md-4 promise-item"><span class="promise-icon"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></span><div><strong>Trả sách tận nơi</strong><span>Đặt lịch thu hồi ngay tại nhà</span></div></div>
+                <div class="col-md-4 promise-item"><span class="promise-icon"><i class="bi bi-wallet2" aria-hidden="true"></i></span><div><strong>Ví BookNest</strong><span>Thanh toán rõ ràng, tiện lợi</span></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-block category-section">
+        <div class="container">
+            <div class="section-heading d-flex justify-content-between align-items-end">
+                <div><p class="eyebrow">CHỌN THEO TÂM TRẠNG</p><h2>Mở đúng cánh cửa <em>bạn cần.</em></h2></div>
+                <a class="text-link d-none d-sm-inline-flex" th:href="@{/sach}">Xem tất cả sách <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
+            </div>
+            <div class="category-grid" th:if="${!#lists.isEmpty(categories)}">
+                <a class="category-tile" th:each="category, stat : ${categories}" th:if="${stat.index < 6}" th:href="@{/the-loai/{id}(id=${category.id})}">
+                    <span class="category-icon"><i th:class="${'bi ' + (category.icon != null ? category.icon : 'bi-book')}" aria-hidden="true"></i></span>
+                    <span class="category-name" th:text="${category.tenTheLoai}">Văn học</span>
+                    <span class="category-arrow"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                </a>
+            </div>
+            <div class="category-empty" th:if="${#lists.isEmpty(categories)}"><i class="bi bi-journals" aria-hidden="true"></i><span>Danh mục sách sẽ sớm được cập nhật.</span></div>
+        </div>
+    </section>
+
+    <section class="section-block book-section book-section-tinted" th:if="${!#lists.isEmpty(trendingBooks)}">
+        <div class="container">
+            <div class="section-heading d-flex justify-content-between align-items-end">
+                <div><p class="eyebrow">ĐỘC GIẢ ĐANG QUAN TÂM</p><h2>Đang được <em>đọc nhiều.</em></h2><p class="section-subtitle">Những cuốn sách đang được chuyền tay tại BookNest.</p></div>
+                <a class="text-link d-none d-sm-inline-flex" th:href="@{/sach(sort='pho-bien')}">Xem thêm <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
+            </div>
+            <div class="row row-cols-2 row-cols-md-3 row-cols-xl-6 g-3 g-lg-4">
+                <div class="col" th:each="book : ${trendingBooks}"><div th:replace="~{fragments/components :: bookCard(${book})}"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-block book-section" th:if="${!#lists.isEmpty(bestSellerBooks)}">
+        <div class="container">
+            <div class="section-heading d-flex justify-content-between align-items-end">
+                <div><p class="eyebrow">ĐƯỢC ĐỘC GIẢ TIN CHỌN</p><h2>Những cuốn sách <em>bán chạy.</em></h2><p class="section-subtitle">Có những câu chuyện ai đọc xong cũng muốn kể lại.</p></div>
+                <a class="text-link d-none d-sm-inline-flex" th:href="@{/sach(sort='pho-bien')}">Xem danh sách <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
+            </div>
+            <div class="row row-cols-2 row-cols-md-3 row-cols-xl-6 g-3 g-lg-4">
+                <div class="col" th:each="book : ${bestSellerBooks}"><div th:replace="~{fragments/components :: bookCard(${book})}"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ebook-feature" th:if="${!#lists.isEmpty(ebookBooks)}">
+        <div class="container">
+            <div class="ebook-panel">
+                <div class="ebook-copy">
+                    <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> THƯ VIỆN TRONG TÚI BẠN</p>
+                    <h2>Mang theo cả<br><em>một thế giới.</em></h2>
+                    <p>Chọn Ebook yêu thích, mở ra và đọc ở bất cứ đâu. Trang sách luôn ở bên bạn.</p>
+                    <a class="btn btn-paper rounded-pill" th:href="@{/ebook}">Khám phá Ebook <i class="bi bi-arrow-up-right ms-2" aria-hidden="true"></i></a>
+                </div>
+                <div class="ebook-books" aria-label="Ebook mới tại BookNest">
+                    <a class="ebook-cover" th:each="book, stat : ${ebookBooks}" th:if="${stat.index < 3}" th:href="@{/sach/{id}(id=${book.id})}">
+                        <img th:src="${book.hinhAnh != null and !#strings.isEmpty(book.hinhAnh) ? book.hinhAnh : '/images/sach/000001.jpg'}" th:alt="${book.tenSach}" loading="lazy">
+                    </a>
+                    <div class="ebook-mark"><i class="bi bi-tablet-landscape" aria-hidden="true"></i><span>Đọc mọi lúc</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-block book-section latest-section" th:if="${!#lists.isEmpty(latestBooks)}">
+        <div class="container">
+            <div class="section-heading d-flex justify-content-between align-items-end">
+                <div><p class="eyebrow">VỪA CÓ MẶT TẠI BOOKNEST</p><h2>Sách mới lên <em>kệ.</em></h2><p class="section-subtitle">Những cuộc gặp gỡ mới cho lần đọc tiếp theo của bạn.</p></div>
+                <a class="text-link d-none d-sm-inline-flex" th:href="@{/sach(sort='moi-nhat')}">Tất cả sách mới <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
+            </div>
+            <div class="row row-cols-2 row-cols-md-3 row-cols-xl-6 g-3 g-lg-4">
+                <div class="col" th:each="book : ${latestBooks}"><div th:replace="~{fragments/components :: bookCard(${book})}"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="library-stats">
+        <div class="container">
+            <div class="stats-intro"><p class="eyebrow eyebrow-light">MỘT GÓC NHỎ ĐANG LỚN LÊN</p><h2>Càng nhiều sách hay,<br><em>càng nhiều điều để sẻ chia.</em></h2></div>
+            <div class="stats-grid">
+                <div class="stat-cell"><strong data-count-up th:attr="data-count-up=${totalBooks}" th:text="${@fmt.number(totalBooks)}">1.200</strong><span>đầu sách</span></div>
+                <div class="stat-cell"><strong data-count-up th:attr="data-count-up=${totalCustomers}" th:text="${@fmt.number(totalCustomers)}">2.400</strong><span>độc giả</span></div>
+                <div class="stat-cell"><strong data-count-up th:attr="data-count-up=${totalEbooks}" th:text="${@fmt.number(totalEbooks)}">180</strong><span>Ebook</span></div>
+                <div class="stat-cell"><strong data-count-up th:attr="data-count-up=${totalOrders}" th:text="${@fmt.number(totalOrders)}">5.600</strong><span>đơn thuê</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="closing-cta">
+        <div class="container closing-inner">
+            <div><p class="eyebrow">CUỐN TIẾP THEO ĐANG CHỜ BẠN</p><h2>Đọc một trang thôi.<br><em>Rồi xem bạn đi tới đâu.</em></h2></div>
+            <a class="btn btn-terracotta btn-lg rounded-pill" th:href="@{/sach}">Chọn sách cho mình <i class="bi bi-arrow-up-right ms-2" aria-hidden="true"></i></a>
+        </div>
+    </section>
+</main>
+
+</body>
+</html>
