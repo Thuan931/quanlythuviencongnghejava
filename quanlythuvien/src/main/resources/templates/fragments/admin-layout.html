@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside th:fragment="sidebar(active)" class="admin-sidebar">
+    <a class="admin-brand" th:href="@{/admin}"><span class="admin-brand-icon"><i class="bi bi-journal-richtext" aria-hidden="true"></i></span><span><strong>BookNest</strong><small>KHÔNG GIAN QUẢN TRỊ</small></span></a>
+    <nav class="admin-nav" aria-label="Điều hướng quản trị">
+        <span class="admin-nav-label">TỔNG QUAN</span><a th:href="@{/admin}" th:classappend="${active == 'dashboard'} ? 'active' : ''"><i class="bi bi-grid-1x2" aria-hidden="true"></i>Tổng quan</a><a th:href="@{/admin/bao-cao}" th:classappend="${active == 'report'} ? 'active' : ''"><i class="bi bi-bar-chart" aria-hidden="true"></i>Báo cáo</a>
+        <span class="admin-nav-label">VẬN HÀNH</span><a th:href="@{/admin/sach}" th:classappend="${active == 'books'} ? 'active' : ''"><i class="bi bi-book" aria-hidden="true"></i>Kho sách</a><a th:href="@{/admin/lich-su-them-sach}" th:classappend="${active == 'book-history'} ? 'active' : ''"><i class="bi bi-clock-history" aria-hidden="true"></i>Lịch sử sách</a><a th:href="@{/admin/the-loai}" th:classappend="${active == 'categories'} ? 'active' : ''"><i class="bi bi-collection" aria-hidden="true"></i>Thể loại</a><a th:href="@{/admin/don-thue}" th:classappend="${active == 'orders'} ? 'active' : ''"><i class="bi bi-box-seam" aria-hidden="true"></i>Đơn thuê</a><a th:href="@{/admin/danh-gia}" th:classappend="${active == 'reviews'} ? 'active' : ''"><i class="bi bi-chat-square-heart" aria-hidden="true"></i>Đánh giá</a>
+        <span class="admin-nav-label">TÀI CHÍNH & THÀNH VIÊN</span><a th:href="@{/admin/thanh-toan/nap-tien}" th:classappend="${active == 'topups'} ? 'active' : ''"><i class="bi bi-arrow-down-left-circle" aria-hidden="true"></i>Nạp tiền</a><a th:href="@{/admin/thanh-toan/rut-tien}" th:classappend="${active == 'withdrawals'} ? 'active' : ''"><i class="bi bi-arrow-up-right-circle" aria-hidden="true"></i>Rút tiền</a><a th:href="@{/admin/ebook}" th:classappend="${active == 'ebooks'} ? 'active' : ''"><i class="bi bi-tablet" aria-hidden="true"></i>Đơn Ebook</a><a th:href="@{/admin/nguoi-dung}" th:classappend="${active == 'users'} ? 'active' : ''"><i class="bi bi-people" aria-hidden="true"></i>Người dùng</a>
+        <span class="admin-nav-label">HỆ THỐNG</span><a th:href="@{/admin/thong-bao}" th:classappend="${active == 'notifications'} ? 'active' : ''"><i class="bi bi-bell" aria-hidden="true"></i>Thông báo</a><a th:href="@{/admin/cau-hinh}" th:classappend="${active == 'settings'} ? 'active' : ''"><i class="bi bi-sliders" aria-hidden="true"></i>Cấu hình</a><a th:href="@{/admin/he-thong}" th:classappend="${active == 'system'} ? 'active' : ''"><i class="bi bi-cpu" aria-hidden="true"></i>Trung tâm demo</a>
+    </nav><a class="admin-back" th:href="@{/}"><i class="bi bi-arrow-left" aria-hidden="true"></i> Về cửa hàng</a>
+</aside>
+</body>
+</html>

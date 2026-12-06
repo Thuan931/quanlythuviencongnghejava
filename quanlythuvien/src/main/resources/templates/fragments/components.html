@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<article th:fragment="bookCard(book)" class="book-card h-100">
+    <a class="book-cover-link" th:href="@{/sach/{id}(id=${book.id})}" th:attr="aria-label=${'Xem sách ' + book.tenSach}">
+        <div class="book-cover-frame"><img class="book-cover" th:src="${book.hinhAnh != null and !#strings.isEmpty(book.hinhAnh) ? book.hinhAnh : '/images/sach/000001.jpg'}" th:alt="${book.tenSach}" loading="lazy"><span class="cover-badge" th:if="${book.coEbook}"><i class="bi bi-tablet" aria-hidden="true"></i> Có Ebook</span><span class="cover-badge cover-badge-muted" th:if="${!book.conSach and !book.coEbook}">Tạm hết</span></div>
+    </a>
+    <div class="book-card-body"><p class="book-category" th:text="${book.theLoai != null ? book.theLoai.tenTheLoai : 'Sách tuyển chọn'}">Văn học</p><h3 class="book-title"><a th:href="@{/sach/{id}(id=${book.id})}" th:text="${book.tenSach}">Tên sách</a></h3><p class="book-author" th:text="${book.tacGia != null ? book.tacGia : 'Đang cập nhật'}">Tác giả</p>
+        <div class="book-rating" th:if="${book.soDanhGia > 0}"><i class="bi bi-star-fill" aria-hidden="true"></i><span th:text="${#numbers.formatDecimal(book.diemTrungBinh, 1, 1)}">4.8</span><span class="rating-count" th:text="${'(' + book.soDanhGia + ')'}">(12)</span></div>
+        <div class="book-price-row"><div><span class="book-price-label" th:if="${book.choThue}">Thuê từ</span><span class="book-price-label" th:if="${!book.choThue and book.coEbook}">Ebook</span><span class="book-price-label" th:if="${!book.choThue and !book.coEbook}">Giá bìa</span><strong class="book-price" th:if="${book.choThue}" th:text="${@fmt.money(@pricing.getDefaultRentalFee(book))}">15.000 ₫</strong><strong class="book-price" th:if="${!book.choThue and book.coEbook}" th:text="${@fmt.money(book.giaBanEbook)}">49.000 ₫</strong><strong class="book-price" th:if="${!book.choThue and !book.coEbook}" th:text="${@fmt.money(book.giaBia)}">120.000 ₫</strong></div><a class="book-open" th:href="@{/sach/{id}(id=${book.id})}" aria-label="Xem chi tiết sách"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+    </div>
+</article>
+</body>
+</html>

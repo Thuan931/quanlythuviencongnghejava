@@ -1,0 +1,4 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head><title>Không tìm thấy trang — BookNest</title></head>
+<body><main class="page-main"><section class="page-content"><div class="container"><div class="surface empty-state"><i class="bi bi-journal-x" aria-hidden="true"></i><p class="section-kicker">404 · LẠC MỘT TRANG SÁCH</p><h1>Đường dẫn này không còn ở đây.</h1><p th:text="${errorMessage}">Có thể đường dẫn đã thay đổi hoặc cuốn sách không còn tồn tại.</p><a class="btn btn-forest rounded-pill" th:href="@{/sach}">Tìm sách khác</a></div></div></section></main></body></html>

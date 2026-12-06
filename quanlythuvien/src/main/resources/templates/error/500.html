@@ -1,0 +1,4 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head><title>Lỗi hệ thống — BookNest</title></head>
+<body><main class="page-main"><section class="page-content"><div class="container"><div class="surface empty-state"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><p class="section-kicker">500 · TẠM GIÁN ĐOẠN</p><h1>BookNest đang sắp xếp lại kệ sách.</h1><p th:text="${errorMessage}">Vui lòng thử lại sau ít phút.</p><a class="btn btn-forest rounded-pill" th:href="@{/}">Về trang chủ</a></div></div></section></main></body></html>

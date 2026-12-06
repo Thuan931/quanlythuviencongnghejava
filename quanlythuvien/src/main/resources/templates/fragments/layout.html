@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(pageTitle, pageMain)">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f4ec">
+    <meta name="_csrf" th:content="${_csrf != null ? _csrf.token : ''}">
+    <meta name="_csrf_header" th:content="${_csrf != null ? _csrf.headerName : ''}">
+    <title th:replace="${pageTitle}">BookNest</title>
+    <link rel="stylesheet" th:href="@{/vendor/bootstrap/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/vendor/bootstrap-icons/bootstrap-icons.min.css}">
+    <link rel="stylesheet" th:href="@{/css/booknest.css(v=6)}">
+</head>
+<body class="app-shell page-enter" th:attr="data-logged-in=${isLoggedIn}">
+<header th:fragment="header" class="site-header">
+    <div class="topline"><div class="container d-flex justify-content-between align-items-center"><span>ĐỌC ĐIỀU HAY, SỐNG ĐIỀU MỚI</span><span class="topline-note"><i class="bi bi-truck" aria-hidden="true"></i> Giao sách tận nhà <span class="topline-divider">·</span> Trả sách tận nơi</span></div></div>
+    <nav class="navbar navbar-expand-lg navbar-light"><div class="container">
+        <a class="navbar-brand brand-lockup" th:href="@{/}" aria-label="BookNest - Trang chủ"><svg class="brand-mark" viewBox="0 0 42 42" aria-hidden="true"><path d="M7.5 8.5c5.7-.7 10.2.4 13.5 3.2v22c-3.5-2.5-8-3.3-13.5-2.3v-22.9ZM34.5 8.5c-5.7-.7-10.2.4-13.5 3.2v22c3.5-2.5 8-3.3 13.5-2.3v-22.9Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 14c2.4-.1 4.4.3 6.1 1.2M30 14c-2.4-.1-4.4.3-6.1 1.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="brand-name" th:text="${siteName}">BookNest</span></a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#booknestNav" aria-controls="booknestNav" aria-expanded="false" aria-label="Mở menu"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="booknestNav"><ul class="navbar-nav mx-lg-auto align-items-lg-center gap-lg-1">
+            <li class="nav-item"><a class="nav-link" th:classappend="${currentPath == '/'} ? 'active' : ''" th:href="@{/}">Trang chủ</a></li>
+            <li class="nav-item"><a class="nav-link" th:classappend="${currentPath.startsWith('/sach')} ? 'active' : ''" th:href="@{/sach}">Sách</a></li>
+            <li class="nav-item"><a class="nav-link" th:classappend="${currentPath.startsWith('/ebook')} ? 'active' : ''" th:href="@{/ebook}">Ebook</a></li>
+            <li class="nav-item"><a class="nav-link" th:classappend="${currentPath == '/gioi-thieu'} ? 'active' : ''" th:href="@{/gioi-thieu}">Câu chuyện</a></li>
+        </ul><div class="nav-actions d-flex align-items-center gap-2">
+            <a class="nav-icon-link" th:if="${isLoggedIn}" th:href="@{/thong-bao}" aria-label="Thông báo"><i class="bi bi-bell" aria-hidden="true"></i><span class="nav-count" th:if="${unreadCount > 0}" th:text="${unreadCount}">0</span></a>
+            <a class="nav-icon-link" th:if="${isLoggedIn}" th:href="@{/gio-hang}" aria-label="Giỏ sách"><i class="bi bi-bag" aria-hidden="true"></i><span class="nav-count" th:if="${cartCount > 0}" th:text="${cartCount}">0</span></a>
+            <a class="nav-signin" th:if="${!isLoggedIn}" th:href="@{/dang-nhap}">Đăng nhập</a><a class="btn btn-terracotta btn-sm rounded-pill px-3" th:if="${!isLoggedIn}" th:href="@{/dang-ky}">Tạo tài khoản</a>
+            <div class="dropdown" th:if="${isLoggedIn}"><button class="nav-profile border-0 bg-transparent dropdown-toggle" id="accountMenu" type="button" data-bs-toggle="dropdown" aria-expanded="false"><span class="profile-avatar"><i class="bi bi-person" aria-hidden="true"></i></span><span class="d-none d-xl-inline" th:text="${currentUser.hoTen}">Tài khoản</span></button><ul class="dropdown-menu dropdown-menu-end account-menu" aria-labelledby="accountMenu"><li><span class="dropdown-header" th:text="${currentUser.email}">email</span></li><li><a class="dropdown-item" th:href="@{/tai-khoan}"><i class="bi bi-person me-2" aria-hidden="true"></i>Hồ sơ của tôi</a></li><li><a class="dropdown-item" th:href="@{/don-thue}"><i class="bi bi-box-seam me-2" aria-hidden="true"></i>Đơn thuê</a></li><li><a class="dropdown-item" th:href="@{/vi}"><i class="bi bi-wallet2 me-2" aria-hidden="true"></i>Ví BookNest</a></li><li><a class="dropdown-item" th:href="@{/ebook/cua-toi}"><i class="bi bi-tablet me-2" aria-hidden="true"></i>Kệ Ebook</a></li><li><a class="dropdown-item" th:href="@{/yeu-thich}"><i class="bi bi-heart me-2" aria-hidden="true"></i>Sách yêu thích</a></li><li th:if="${isAdmin or isStaff}"><hr class="dropdown-divider"><a class="dropdown-item" th:href="@{/admin}"><i class="bi bi-sliders me-2" aria-hidden="true"></i>Không gian quản trị</a></li><li><hr class="dropdown-divider"><form th:action="@{/dang-xuat}" method="post"><button class="dropdown-item text-danger" type="submit"><i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>Đăng xuất</button></form></li></ul></div>
+            <a class="nav-admin" th:if="${isAdmin or isStaff}" th:href="@{/admin}" aria-label="Quản trị"><i class="bi bi-sliders" aria-hidden="true"></i></a>
+        </div></div>
+    </div></nav>
+</header>
+<section th:fragment="alerts" class="container flash-stack" aria-live="polite">
+    <div class="alert alert-success alert-dismissible fade show" th:if="${success}" role="alert"><i class="bi bi-check-circle-fill me-2" aria-hidden="true"></i><span th:text="${success}">Thao tác thành công</span><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button></div>
+    <div class="alert alert-danger alert-dismissible fade show" th:if="${error}" role="alert"><i class="bi bi-exclamation-circle-fill me-2" aria-hidden="true"></i><span th:text="${error}">Có lỗi xảy ra</span><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button></div>
+</section>
+<main th:replace="${pageMain}"></main>
+<footer th:fragment="footer" class="site-footer"><div class="container">
+    <div class="row gy-4 footer-main">
+        <div class="col-lg-5"><a class="brand-lockup footer-brand" th:href="@{/}"><svg class="brand-mark" viewBox="0 0 42 42" aria-hidden="true"><path d="M7.5 8.5c5.7-.7 10.2.4 13.5 3.2v22c-3.5-2.5-8-3.3-13.5-2.3v-22.9ZM34.5 8.5c-5.7-.7-10.2.4-13.5 3.2v22c3.5-2.5 8-3.3 13.5-2.3v-22.9Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span class="brand-name" th:text="${siteName}">BookNest</span></a><p class="footer-slogan" th:text="${siteSlogan}">Thư viện trực tuyến · Giao sách tận nhà · Trả sách tận nơi</p><p class="footer-policy" th:text="${policySummary}">Thuê sách linh hoạt, giao nhận tận nơi.</p></div>
+        <div class="col-6 col-lg-2"><h2 class="footer-heading">Khám phá</h2><a th:href="@{/sach}">Tất cả sách</a><a th:href="@{/ebook}">Cửa hàng Ebook</a><a th:href="@{/gioi-thieu}">Về BookNest</a></div>
+        <div class="col-6 col-lg-2"><h2 class="footer-heading">Hỗ trợ</h2><a th:href="@{/chinh-sach}">Chính sách thuê</a><a th:href="@{/lien-he}">Liên hệ</a><a th:if="${isLoggedIn}" th:href="@{/tai-khoan}">Tài khoản của tôi</a></div>
+        <div class="col-lg-3"><h2 class="footer-heading">Ghé thăm BookNest</h2><p><i class="bi bi-telephone" aria-hidden="true"></i><span th:text="${hotline}">1900 6363</span></p><p><i class="bi bi-envelope" aria-hidden="true"></i><span th:text="${contactEmail}">hotro@booknest.vn</span></p><p><i class="bi bi-geo-alt" aria-hidden="true"></i><span th:text="${storeAddress}">123 Nguyễn Trãi, Hà Nội</span></p></div>
+    </div><div class="footer-bottom"><span>© <span th:text="${currentYear}">2026</span> <span th:text="${siteName}">BookNest</span></span><span>Đọc chậm một chút, thấy thêm nhiều điều.</span></div>
+</div></footer>
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="notification-toasts" aria-live="polite" aria-atomic="true"></div>
+<script th:src="@{/vendor/bootstrap/bootstrap.bundle.min.js}"></script><script th:src="@{/vendor/chartjs/chart.umd.min.js}"></script><script th:src="@{/js/booknest.js(v=6)}"></script>
+</body>
+</html>

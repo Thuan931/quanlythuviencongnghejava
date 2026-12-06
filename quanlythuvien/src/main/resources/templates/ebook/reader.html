@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head><title th:text="${book.tenSach + ' — Trình đọc BookNest'}">Trình đọc Ebook</title></head>
+<body><main class="page-main">
+    <section class="reader-shell" th:attr="data-reader=${book.id},data-current-page=${currentPage},data-total-pages=${totalPages},data-can-read=${canReadFull},data-preview-limit=${previewLimit}">
+        <div class="container">
+            <div class="reader-toolbar"><a class="text-link" th:href="@{/sach/{id}(id=${book.id})}"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i><span th:text="${book.tenSach}">Tên sách</span></a><div class="d-flex align-items-center gap-2"><span class="pill-soft" th:if="${canReadFull}">Toàn quyền đọc</span><span class="pill-soft" th:if="${!canReadFull}">Đọc thử 3 trang</span><a class="btn btn-quiet btn-sm rounded-pill" th:href="@{/ebook}">Rời trình đọc</a></div></div>
+            <div class="reader-book" id="readerBook"><div class="reader-flip" id="readerFlip"></div></div>
+            <div class="reader-controls"><button class="btn btn-quiet rounded-circle" type="button" data-reader-prev aria-label="Trang trước"><i class="bi bi-chevron-left" aria-hidden="true"></i></button><label class="visually-hidden" for="readerPageInput">Số trang</label><input class="form-control text-center" id="readerPageInput" style="width:90px" type="number" min="1" th:max="${totalPages}" th:value="${currentPage}"><span class="small text-muted">/ <span th:text="${totalPages}">100</span></span><button class="btn btn-forest rounded-circle" type="button" data-reader-next aria-label="Trang sau"><i class="bi bi-chevron-right" aria-hidden="true"></i></button></div>
+            <div class="progress mt-3" style="height:4px"><div class="progress-bar bg-success" id="readerProgress" th:style="'width:' + ${currentPage * 100 / totalPages} + '%'" role="progressbar" aria-label="Tiến độ đọc"></div></div><p class="text-center small text-muted mt-2 mb-0"><span id="readerProgressLabel" th:text="${currentPage}">1</span> / <span th:text="${totalPages}">100</span> trang <span th:if="${hasRealPdf}">· Bản PDF đầy đủ</span></p>
+        </div>
+    </section>
+    <script th:src="@{/vendor/jquery/jquery.min.js}"></script>
+    <script th:src="@{/vendor/turn/turn.min.js}"></script>
+</main></body></html>
